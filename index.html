@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="rating" content="adult" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>VI XI Media After Dark | 18+ Restricted Access</title>
+  <style>
+    :root {
+      --bg: #07060b;
+      --card: #110e1a;
+      --border: #2a2140;
+      --purple: #8b5cf6;
+      --purple-glow: rgba(139, 92, 246, 0.35);
+      --purple-dark: #6d28d9;
+      --text: #f5f3ff;
+      --muted: #a79ec0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #17102b 0%, var(--bg) 65%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    /* 18+ Age Gate Overlay */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 4, 9, 0.96);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 9999;
+    }
+
+    .age-gate.hidden {
+      display: none;
+    }
+
+    .gate-box, .hub-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px var(--purple-glow);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #ddd6fe;
+      background: rgba(139, 92, 246, 0.18);
+      border: 1px solid rgba(139, 92, 246, 0.45);
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 0.95rem;
+      line-height: 1.55;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .gate-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), var(--purple-dark));
+      color: #ffffff;
+      box-shadow: 0 8px 24px var(--purple-glow);
+    }
+
+    .btn-primary:hover {
+      box-shadow: 0 10px 30px rgba(139, 92, 246, 0.55);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: var(--text);
+    }
+
+    /* Main VIP Link Hub */
+    .hub-card {
+      display: none;
+    }
+
+    .hub-card.visible {
+      display: block;
+    }
+
+    .links-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-top: 8px;
+    }
+
+    .link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.98rem;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .link-btn:hover {
+      border-color: var(--purple);
+      background: rgba(139, 92, 246, 0.12);
+      transform: translateY(-1px);
+    }
+
+    .link-btn.featured {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.28), rgba(109, 40, 217, 0.22));
+      border-color: var(--purple);
+    }
+
+    .link-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c4b5fd;
+      background: rgba(139, 92, 246, 0.2);
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      font-size: 0.78rem;
+      color: #7c7394;
+      line-height: 1.45;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 18+ Restricted Access Gate -->
+  <div id="ageGate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="gate-box">
+      <span class="badge">18+ Restricted Access</span>
+      <h1 id="gateTitle">VI XI Media After Dark</h1>
+      <p class="subtitle">
+        This portal contains adult-oriented media, convention coverage, and VIP links intended strictly for adults 18 years of age or older.
+      </p>
+      <div class="gate-actions">
+        <button id="enterBtn" class="btn btn-primary" type="button">I am 18 or Older — Enter</button>
+        <a href="https://www.google.com" class="btn btn-secondary">Exit Site</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main VIP Hub (Revealed After Verification) -->
+  <main id="hubCard" class="hub-card">
+    <span class="badge">VI XI Media LLC</span>
+    <h1>VI XI Media After Dark</h1>
+    <p class="subtitle">
+      Official VIP portal, exclusive content hubs, and creator collaboration inquiries.
+    </p>
+
+    <div class="links-stack">
+      <!-- Replace # with your actual URLs whenever you're ready -->
+      <a href="https://onlyfans.com" target="_blank" rel="noopener noreferrer" class="link-btn featured">
+        <span>Official OnlyFans VIP</span>
+        <span class="link-tag">Exclusive</span>
+      </a>
+
+      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <span>Instagram</span>
+        <span class="link-tag">Social</span>
+      </a>
+
+      <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="link-btn">
+        <span>X (Twitter)</span>
+        <span class="link-tag">Uncensored</span>
+      </a>
+
+      <a href="mailto:booking@viximediaafterdark.com" class="link-btn">
+        <span>Creator &amp; Booth Collabs</span>
+        <span class="link-tag">Inquiries</span>
+      </a>
+    </div>
+
+    <p class="footer-note">
+      &copy; 2026 VI XI Media LLC. All rights reserved. Must be 18+ to enter.
+    </p>
+  </main>
+
+  <script>
+    const ageGate = document.getElementById("ageGate");
+    const hubCard = document.getElementById("hubCard");
+    const enterBtn = document.getElementById("enterBtn");
+
+    if (sessionStorage.getItem("vixi_age_verified") === "true") {
+      ageGate.classList.add("hidden");
+      hubCard.classList.add("visible");
+    }
+
+    enterBtn.addEventListener("click", () => {
+      sessionStorage.setItem("vixi_age_verified", "true");
+      ageGate.classList.add("hidden");
+      hubCard.classList.add("visible");
+    });
+  </script>
+</body>
+</html>
